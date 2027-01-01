@@ -95,9 +95,21 @@ export function OverviewClient({ github }: Props) {
                 </svg>
               </div>
               <div>
-                <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-ink leading-[1.05]">
-                  {PROFILE.name[locale]}
-                  <span className="term-cursor ms-2" aria-hidden="true" />
+                <h1 className="font-display text-3xl sm:text-[2.1rem] lg:text-5xl font-bold tracking-[-0.03em] text-ink leading-[1.08]">
+                  {(() => {
+                    const parts = PROFILE.name[locale].split(' ');
+                    const last = parts.pop() ?? '';
+                    const rest = parts.join(' ');
+                    return (
+                      <>
+                        {rest ? `${rest} ` : null}
+                        <span className="whitespace-nowrap">
+                          {last}
+                          <span className="term-cursor ms-2" aria-hidden="true" />
+                        </span>
+                      </>
+                    );
+                  })()}
                 </h1>
                 <p className="text-sm sm:text-base text-signal font-medium mt-1.5">
                   {PROFILE.role[locale]}

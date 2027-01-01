@@ -24,6 +24,7 @@ const KNOWN_COMMANDS = [
   'goto about',
   'goto log',
   'goto resume',
+  'goto contact',
   'open zeno',
   'open zap',
   'open marko',
@@ -117,7 +118,7 @@ export function CommandShell() {
         '  whoami                  Show identity & philosophy',
         '  ls projects             List all Flagship Projects',
         '  open <slug>             Open project case study',
-        '  goto <page>             overview | projects | systems | about | log | resume',
+        '  goto <page>             overview | about | systems | projects | log | resume | contact',
         '  cat stack               Show core tech domains',
         '  lang en | fa            Switch Locale Mode (LTR / RTL)',
         '  grid on | off           Toggle background terminal grid',
@@ -184,6 +185,7 @@ export function CommandShell() {
         `Email:    ${PROFILE.email}`,
         `GitHub:   ${PROFILE.githubUrl}`,
         `LinkedIn: ${PROFILE.linkedinUrl}`,
+        'Tip: run "goto contact" to open the full contact page.',
       ]);
       return;
     }
@@ -268,13 +270,18 @@ export function CommandShell() {
         closeShell();
         return;
       }
-      const nav = NAV_ITEMS.find((n) => n.key === target || n.href === `/${target}`);
+      const nav = NAV_ITEMS.find(
+        (n) =>
+          n.key === target ||
+          n.href === `/${target}` ||
+          (target === 'skills' && n.key === 'systems')
+      );
       if (nav) {
         router.push(nav.href);
         closeShell();
         return;
       }
-      push(cmd, [`unknown route: ${target}`, 'Try: overview, projects, systems, about, log, resume'], 'error');
+      push(cmd, [`unknown route: ${target}`, 'Try: overview, about, skills, projects, log, resume, contact'], 'error');
       return;
     }
 

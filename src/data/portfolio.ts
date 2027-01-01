@@ -750,13 +750,64 @@ export const STATIC_GITHUB_SNAPSHOT: GitHubSnapshot = {
   ],
 };
 
+export const LEARNING_PATH = [
+  {
+    phase: { en: '2019 · Networks', fa: '۱۳۹۸ · شبکه' },
+    detail: {
+      en: 'Started with connectivity, routing, and SLA diagnostics at HiWEB.',
+      fa: 'شروع با عیب‌یابی شبکه، مسیریابی و عملیات فنی در HiWEB.',
+    },
+  },
+  {
+    phase: { en: '2020 · Frontend & UI', fa: '۱۳۹۹ · فرانت‌اند و رابط کاربری' },
+    detail: {
+      en: 'Built responsive web interfaces at MyJob, shaping later desktop apps in React and TypeScript.',
+      fa: 'ساخت رابط‌های کاربری وب در MyJob که پایه اپ‌های بعدی با React و TypeScript شد.',
+    },
+  },
+  {
+    phase: { en: '2023 to Present · Linux & Security', fa: '۱۴۰۱ تا امروز · لینوکس و امنیت' },
+    detail: {
+      en: 'Production Linux admin, VMware ESXi, Docker, Ansible hardening (Lynis 87+), and native nftables at Webuto Agency.',
+      fa: 'مدیریت سرورهای لینوکس، VMware ESXi، Docker، امن‌سازی با Ansible و nftables در Webuto Agency.',
+    },
+  },
+  {
+    phase: { en: 'Current Focus · AI & Systems Tools', fa: 'تمرکز فعلی · هوش مصنوعی و ابزارهای سیستمی' },
+    detail: {
+      en: 'Exploring practical AI/ML workflows (Python, Scikit-Learn, ParsBERT) alongside fast Rust and BiDi local-first tools.',
+      fa: 'کار روی جریان‌های کاربردی AI/ML (پایتون، Scikit-Learn، ParsBERT) در کنار ابزارهای سریع Rust و local-first با پشتیبانی BiDi.',
+    },
+  },
+];
+
+export const INTERESTS = {
+  en: [
+    'Linux kernel & pragmatic server hardening',
+    'Applied AI/ML & Persian NLP',
+    'Low-latency CLI & terminal UI design',
+    'First-class Persian/BiDi typography',
+    'Local-first privacy & zero-knowledge tools',
+    'Automation & reproducible infrastructure',
+  ],
+  fa: [
+    'لینوکس و امن‌سازی عمل‌گرایانه سرور',
+    'هوش مصنوعی کاربردی و پردازش زبان فارسی',
+    'طراحی ابزارهای سریع خط فرمان و ترمینال',
+    'تایپوگرافی دقیق فارسی و BiDi',
+    'حریم خصوصی محلی و ابزارهای رمزنگاری‌شده',
+    'اتوماسیون و زیرساخت تکرارپذیر',
+  ],
+};
+
 export const NAV_ITEMS = [
   { href: '/', key: 'overview', cmd: '~/', label: { en: 'Overview', fa: 'نمای کلی' } },
-  { href: '/projects', key: 'projects', cmd: '~/projects', label: { en: 'Projects', fa: 'پروژه‌ها' } },
-  { href: '/systems', key: 'systems', cmd: '~/systems', label: { en: 'Systems & Stack', fa: 'سیستم و استک' } },
   { href: '/about', key: 'about', cmd: '~/about', label: { en: 'About', fa: 'درباره من' } },
+  { href: '/systems', key: 'systems', cmd: '~/skills', label: { en: 'Skills & Stack', fa: 'مهارت‌ها و استک' } },
+  { href: '/projects', key: 'projects', cmd: '~/projects', label: { en: 'Projects', fa: 'پروژه‌ها' } },
   { href: '/log', key: 'log', cmd: '~/log', label: { en: 'Build Log', fa: 'گزارش فعالیت' } },
   { href: '/resume', key: 'resume', cmd: '~/resume', label: { en: 'Resume', fa: 'رزومه' } },
+  { href: '/contact', key: 'contact', cmd: '~/contact', label: { en: 'Contact', fa: 'تماس' } },
 ] as const;
 
 export const OPS_PIPELINE_STAGES = [

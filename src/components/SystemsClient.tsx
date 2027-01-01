@@ -17,7 +17,7 @@ export function SystemsClient() {
       <Pane id="systems-pipeline" title="pipeline.yml" meta="Debian · Ubuntu · Docker" accent>
         <div className="mb-6">
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-ink">
-            {locale === 'fa' ? 'سیستم، زیرساخت و استک فنی' : 'Systems & Stack'}
+            {locale === 'fa' ? 'مهارت‌ها و استک فنی' : 'Skills & Stack'}
           </h1>
           <p className="text-sm sm:text-base text-ink-secondary mt-2 max-w-[62ch]">
             {locale === 'fa'

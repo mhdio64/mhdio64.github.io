@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { EDUCATION, EXPERIENCE, PROFILE } from '@/data/portfolio';
+import { EDUCATION, EXPERIENCE, INTERESTS, LEARNING_PATH, PROFILE } from '@/data/portfolio';
 import { useWorkspace } from './WorkspaceProvider';
 import { Pane } from './Pane';
 
@@ -32,6 +32,43 @@ export function AboutClient() {
               </p>
             </div>
           ))}
+        </div>
+      </Pane>
+
+      {/* Learning Path & Interests */}
+      <Pane id="about-learning" title="learning-path.log" meta="2019 → present">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="lg:col-span-2 space-y-4">
+            <h2 className="font-display text-2xl font-bold text-ink">
+              {locale === 'fa' ? 'مسیر یادگیری' : 'Learning Path'}
+            </h2>
+            <div className="space-y-3 border-s-2 border-s-hairline-strong ps-4">
+              {LEARNING_PATH.map((step) => (
+                <div key={step.phase.en} className="space-y-1">
+                  <div className="font-mono text-xs text-signal">
+                    {step.phase[locale]}
+                  </div>
+                  <p className="text-sm text-ink-secondary leading-relaxed">
+                    {step.detail[locale]}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <h2 className="font-display text-2xl font-bold text-ink">
+              {locale === 'fa' ? 'علاقه‌مندی‌ها' : 'Interests'}
+            </h2>
+            <ul className="space-y-2.5 text-sm text-ink-secondary">
+              {INTERESTS[locale].map((interest) => (
+                <li key={interest} className="flex items-start gap-2">
+                  <span className="text-signal font-mono shrink-0">›</span>
+                  <span>{interest}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Pane>
 
