@@ -1,36 +1,7 @@
 import type { Metadata, Viewport } from 'next';
-import { Changa, JetBrains_Mono, Space_Grotesk, Vazirmatn } from 'next/font/google';
 import './globals.css';
 import { WorkspaceProvider } from '@/components/WorkspaceProvider';
 import { AppShell } from '@/components/AppShell';
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-space-grotesk',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-jetbrains-mono',
-  display: 'swap',
-});
-
-const vazirmatn = Vazirmatn({
-  subsets: ['arabic', 'latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-vazirmatn',
-  display: 'swap',
-});
-
-const changa = Changa({
-  subsets: ['arabic', 'latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-changa',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mhdio64.github.io'),
@@ -78,10 +49,23 @@ export default function RootLayout({
       lang="en"
       dir="ltr"
       data-theme="pcb"
-      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${vazirmatn.variable} ${changa.variable}`}
       suppressHydrationWarning
     >
       <head>
+        <link
+          rel="preload"
+          href="/fonts/space-grotesk-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/jetbrains-mono-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var p=new URLSearchParams(location.search);var t=p.get('theme')||localStorage.getItem('mhdio-theme');if(t==='pcb'||t==='crimson'){document.documentElement.dataset.theme=t;}var l=p.get('lang')||localStorage.getItem('mhdio-locale');if(l==='fa'||l==='en'){document.documentElement.lang=l;document.documentElement.dir=l==='fa'?'rtl':'ltr';}}catch(e){}})();`,
