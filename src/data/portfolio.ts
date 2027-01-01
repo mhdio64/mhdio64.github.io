@@ -20,7 +20,7 @@ export const PROFILE = {
     fa: 'طراحی سیستم‌های ساده و امن و ساخت ابزارهای سریع و local-first.',
   },
   location: { en: 'Iran (UTC+3:30)', fa: 'ایران (UTC+3:30)' },
-  email: 'mahdi_mohammadi@outlook.com',
+  email: 'mhdio.mail@gmail.com',
   githubUrl: 'https://github.com/mhdio64',
   linkedinUrl: 'https://www.linkedin.com/in/mahdi-mohammdi-72b72049/',
   motto: {
