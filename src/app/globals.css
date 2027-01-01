@@ -1,0 +1,488 @@
+@import "tailwindcss";
+
+:root {
+  --void: #08080a;
+  --void-elevated: #0d0d11;
+  --panel: #111116;
+  --panel-raised: #17171e;
+  --panel-hover: #1d1d26;
+  --hairline: #262630;
+  --hairline-strong: #373744;
+  --ink: #ededf2;
+  --ink-secondary: #c4c6d0;
+  --dim: #9296a4;
+  --brand: #d00202;
+  --brand-hover: #e31414;
+  --brand-ink: #ffffff;
+  --signal: #ff4747;
+  --signal-soft: rgba(208, 2, 2, 0.14);
+  --signal-glow: rgba(208, 2, 2, 0.24);
+  --signal-border: rgba(255, 71, 71, 0.42);
+  --ok: #3ddc84;
+  --ok-soft: rgba(61, 220, 132, 0.12);
+  --warn: #f5b942;
+  --warn-soft: rgba(245, 185, 66, 0.12);
+  --spotlight-core: rgba(208, 2, 2, 0.065);
+  --spotlight-mid: rgba(208, 2, 2, 0.02);
+  --horizon-top: rgba(208, 2, 2, 0.065);
+  --pane-shadow: 5px 5px 0 0 rgba(208, 2, 2, 0.22);
+  --pane-shadow-strong: 7px 7px 0 0 rgba(208, 2, 2, 0.34);
+  --pane-shadow-neutral: 5px 5px 0 0 rgba(0, 0, 0, 0.55);
+  --sidebar-w: 268px;
+}
+
+html[data-theme="pcb"] {
+  --void: #161e20;
+  --void-elevated: #1b2426;
+  --panel: #1c2628;
+  --panel-raised: #232f32;
+  --panel-hover: #2b383c;
+  --hairline: #344346;
+  --hairline-strong: #4a5d61;
+  --ink: #e6eaeb;
+  --ink-secondary: #bcc4c6;
+  --dim: #94a1a4;
+  --brand: #c89068;
+  --brand-hover: #d8a27b;
+  --brand-ink: #141a1c;
+  --signal: #dfa982;
+  --signal-soft: rgba(200, 144, 104, 0.15);
+  --signal-glow: rgba(200, 144, 104, 0.25);
+  --signal-border: rgba(223, 169, 130, 0.52);
+  --ok: #66c9a2;
+  --ok-soft: rgba(102, 201, 162, 0.13);
+  --warn: #e5c07b;
+  --warn-soft: rgba(229, 192, 123, 0.13);
+  --spotlight-core: rgba(200, 144, 104, 0.085);
+  --spotlight-mid: rgba(148, 178, 180, 0.03);
+  --horizon-top: rgba(200, 144, 104, 0.075);
+  --pane-shadow: 5px 5px 0 0 rgba(200, 144, 104, 0.22);
+  --pane-shadow-strong: 7px 7px 0 0 rgba(200, 144, 104, 0.34);
+  --pane-shadow-neutral: 5px 5px 0 0 rgba(8, 12, 13, 0.62);
+}
+
+@theme inline {
+  --color-void: var(--void);
+  --color-panel: var(--panel);
+  --color-panel-raised: var(--panel-raised);
+  --color-panel-hover: var(--panel-hover);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-dim: var(--dim);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-signal: var(--signal);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-fa: var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+  --font-fa-display: var(--font-changa), var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--void);
+  color: var(--ink);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--void);
+  color: var(--ink);
+  overflow-x: hidden;
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+html[lang="fa"] body {
+  font-family: var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+}
+
+html[lang="fa"] .font-display,
+html[lang="fa"] h1,
+html[lang="fa"] h2,
+html[lang="fa"] h3 {
+  font-family: var(--font-changa), var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+html[lang="fa"] h1 {
+  line-height: 1.24;
+}
+
+.ltr-token {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+svg[role="img"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Ambient terminal grid + subtle brand spotlight */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 20%, #000 40%, transparent 100%);
+  opacity: 1;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bg-grid--off {
+  opacity: 0;
+}
+
+.bg-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 98% 95% at 55% 45%, rgba(0, 0, 0, 0.65) 0%, #000 62%);
+  opacity: 0.95;
+}
+
+.bg-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    560px circle at var(--mx, 60%) var(--my, 28%),
+    var(--spotlight-core),
+    var(--spotlight-mid) 38%,
+    transparent 70%
+  );
+}
+
+/* Subtle top scan vignette */
+.bg-horizon {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 240px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--horizon-top) 0%, transparent 100%);
+}
+
+/* Matte PCB fiberglass grain + 45-degree etched copper traces & vias (PCB theme) */
+.bg-pcb-texture {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+html[data-theme="pcb"] .bg-pcb-texture {
+  display: block;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%239bb0b3' stroke-opacity='0.14' stroke-width='1.1'%3E%3Cpath d='M0 32h44l20 20h62l16-16h98'/%3E%3Cpath d='M0 96h72l24 24h36l18 18h90'/%3E%3Cpath d='M0 176h58l22-22h54l24 24h82'/%3E%3Cpath d='M32 0v60l18 18v70l-18 18v74'/%3E%3Cpath d='M120 0v38l22 22v96l-14 14v70'/%3E%3Cpath d='M196 0v82l-18 18v68l22 22v50'/%3E%3C/g%3E%3Cg fill='none' stroke='%23c89068' stroke-opacity='0.22' stroke-width='1.2'%3E%3Cpath d='M0 140h34l14-14h46l18 18h40'/%3E%3Cpath d='M168 240v-52l20-20v-44h52'/%3E%3Ccircle cx='152' cy='144' r='3' fill='%23161e20'/%3E%3Ccircle cx='64' cy='52' r='2.5' fill='%23161e20'/%3E%3Ccircle cx='188' cy='168' r='3' fill='%23161e20'/%3E%3C/g%3E%3Cg fill='%23c89068' fill-opacity='0.22'%3E%3Crect x='98' y='115' width='5' height='5'/%3E%3Crect x='106' y='115' width='5' height='5'/%3E%3Crect x='114' y='115' width='5' height='5'/%3E%3Crect x='24' y='172' width='4' height='8'/%3E%3Crect x='32' y='172' width='4' height='8'/%3E%3C/g%3E%3Cg fill='%239bb0b3' fill-opacity='0.14'%3E%3Ccircle cx='32' cy='60' r='2'/%3E%3Ccircle cx='120' cy='38' r='2'/%3E%3Ccircle cx='196' cy='82' r='2'/%3E%3Ccircle cx='142' cy='36' r='2'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse 80% 70% at 85% 18%, rgba(200, 144, 104, 0.08), transparent 60%),
+    linear-gradient(135deg, #151d1f 0%, #1d272a 48%, #182123 100%);
+  background-size: 240px 240px, 100% 100%, 100% 100%;
+}
+
+html[data-theme="pcb"] .bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(200, 144, 104, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 144, 104, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* PCB Hero artwork blend */
+.pcb-hero-art,
+.brand-mark-pcb {
+  display: none;
+}
+
+html[data-theme="pcb"] .pcb-hero-art {
+  display: block;
+}
+
+html[data-theme="pcb"] .brand-mark-crimson {
+  display: none;
+}
+
+html[data-theme="pcb"] .brand-mark-pcb {
+  display: grid;
+}
+
+/* Corner solder-via pads on Panes in PCB theme */
+html[data-theme="pcb"] .pane {
+  background: linear-gradient(180deg, rgba(31, 41, 44, 0.94) 0%, rgba(25, 34, 36, 0.95) 100%);
+  border-color: #3b4b4f;
+  box-shadow: 0 0 0 1px rgba(200, 144, 104, 0.08), 5px 5px 0 0 rgba(8, 12, 13, 0.58);
+}
+
+html[data-theme="pcb"] .pane--accent {
+  border-color: rgba(200, 144, 104, 0.42);
+  box-shadow: 0 0 0 1px rgba(200, 144, 104, 0.14), var(--pane-shadow);
+}
+
+html[data-theme="pcb"] .pane::before,
+html[data-theme="pcb"] .pane::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  border: 1px solid rgba(200, 144, 104, 0.65);
+  background: #161e20;
+  pointer-events: none;
+  z-index: 2;
+}
+
+html[data-theme="pcb"] .pane::before {
+  bottom: 6px;
+  inset-inline-start: 6px;
+}
+
+html[data-theme="pcb"] .pane::after {
+  bottom: 6px;
+  inset-inline-end: 6px;
+}
+
+html[data-theme="pcb"] .pane-titlebar {
+  background: linear-gradient(90deg, #222e31 0%, #273437 50%, #222e31 100%);
+  border-bottom-color: #3b4b4f;
+}
+
+/* Harmonize inline SVG diagrams with PCB copper & matte solder-mask palette */
+html[data-theme="pcb"] svg[role="img"] rect[fill="#0c0c10"] { fill: #151d1f; }
+html[data-theme="pcb"] svg[role="img"] rect[fill="#0d0d11"] { fill: #182124; }
+html[data-theme="pcb"] svg[role="img"] rect[fill="#0e0e13"] { fill: #182224; }
+html[data-theme="pcb"] svg[role="img"] rect[fill="#111116"] { fill: #1d2729; }
+html[data-theme="pcb"] svg[role="img"] rect[fill="#14141b"] { fill: #202b2e; }
+html[data-theme="pcb"] svg[role="img"] rect[fill="#17171e"] { fill: #243134; }
+html[data-theme="pcb"] svg[role="img"] rect[fill="#d00202"] { fill: #b87e58; }
+html[data-theme="pcb"] svg[role="img"] rect[fill="#ff4747"] { fill: #dfa982; }
+html[data-theme="pcb"] svg[role="img"] rect[stroke="#d00202"],
+html[data-theme="pcb"] svg[role="img"] rect[stroke="#ff4747"] { stroke: #c89068; }
+html[data-theme="pcb"] svg[role="img"] line[stroke="#ff4747"] { stroke: #c89068; }
+html[data-theme="pcb"] svg[role="img"] polygon[fill="#ff4747"] { fill: #c89068; }
+html[data-theme="pcb"] svg[role="img"] text[fill="#ff5a5a"] { fill: #dfa982; }
+html[data-theme="pcb"] svg[role="img"] text[fill="#3ddc84"] { fill: #66c9a2; }
+html[data-theme="pcb"] svg[role="img"] rect[stroke="#2c2c38"],
+html[data-theme="pcb"] svg[role="img"] rect[stroke="#373744"],
+html[data-theme="pcb"] svg[role="img"] rect[stroke="#30303c"] { stroke: #3a4a4e; }
+html[data-theme="pcb"] svg[role="img"] rect[stroke="#3ddc84"] { stroke: #66c9a2; }
+html[data-theme="pcb"] svg[role="img"] path[stroke="#1b1b24"] { stroke: #29363a; }
+
+/* Retro-modern TUI Pane */
+.pane {
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--pane-shadow-neutral);
+  position: relative;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pane--accent {
+  border-color: var(--hairline-strong);
+  box-shadow: var(--pane-shadow);
+}
+
+.pane--interactive:hover {
+  border-color: var(--signal-border);
+  box-shadow: var(--pane-shadow);
+  transform: translate(-1px, -1px);
+}
+
+.pane-titlebar {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px;
+  background: var(--panel-raised);
+  border-bottom: 1px solid var(--hairline);
+  color: var(--dim);
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+}
+
+.pane-btn {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--dim);
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.pane-btn:hover {
+  color: var(--ink);
+  background: var(--panel-hover);
+  border-color: var(--hairline-strong);
+}
+
+.pane-btn--close:hover {
+  color: var(--brand-ink);
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+/* Sidebar section divider */
+.sidebar-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  color: var(--dim);
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sidebar-divider::before,
+.sidebar-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
+}
+
+/* Blinking terminal cursor */
+.term-cursor {
+  display: inline-block;
+  width: 0.22em;
+  height: 0.84em;
+  vertical-align: -0.06em;
+  background: var(--signal);
+  animation: cursor-blink 1.05s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes pane-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-pane-in {
+  animation: pane-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--hairline-strong);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  inset-inline-start: 16px;
+  z-index: 120;
+  padding: 10px 14px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: top 140ms ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .term-cursor,
+  .animate-pane-in {
+    animation: none !important;
+  }
+  .pane,
+  .bg-grid,
+  .pane-btn {
+    transition: none !important;
+  }
+}
+
+/* Print styles for /resume */
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    color-scheme: light !important;
+  }
+  .no-print,
+  .bg-grid,
+  .bg-spotlight,
+  .bg-horizon,
+  aside,
+  header.mobile-bar,
+  .workspace-dock {
+    display: none !important;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .print-sheet {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .print-sheet * {
+    color: #111111 !important;
+    border-color: #d4d4d8 !important;
+  }
+  .print-accent {
+    color: #b00202 !important;
+  }
+}
